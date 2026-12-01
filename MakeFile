@@ -35,16 +35,12 @@ help:
 
 # Install Backed
 install:
-	@test -f "$(SOURCE)" || (echo "Error: $(SOURCE) not found"; exit 1)
 	@mkdir -p "$(INSTALL_DIR)"
 	@install -m 755 "$(SOURCE)" "$(TARGET)"
 	@echo "Backed installed successfully!"
-	@echo "Location: $(TARGET)"
-
 # Uninstall Backed
 uninstall:
-	@rm -f "$(TARGET)"
-	@echo "Backed uninstalled successfully!"
+	@curl -fsSL https://raw.githubusercontent.com/buildwithutkarsh-cpu/backed/master/uninstall.sh | bash
 
 # Check Bash syntax
 test:

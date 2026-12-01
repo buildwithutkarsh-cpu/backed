@@ -40,7 +40,12 @@ install:
 	@echo "Backed installed successfully!"
 # Uninstall Backed
 uninstall:
-	@curl -fsSL https://raw.githubusercontent.com/buildwithutkarsh-cpu/backed/master/uninstall.sh | bash
+	@if [ -f "$(TARGET)" ]; then \
+		rm -f "$(TARGET)"; \
+		echo "Backed uninstalled successfully!"; \
+	else \
+		echo "Backed is not installed."; \
+	fi
 
 # Check Bash syntax
 test:

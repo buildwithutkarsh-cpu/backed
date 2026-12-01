@@ -1,6 +1,37 @@
 #!/bin/bash
 #it is backed.sh
-echo "Starting Backed ..."
+APP_NAME="backed"
+VERSION="1.0.0"
+case "${1:-}" in
+    --version|-v)
+        echo "$APP_NAME $VERSION"
+        exit 0
+        ;;
+    --help|-h)
+        echo "Backed - CLI File Organizer"
+        echo
+        echo "Usage:"
+        echo "  backed                 Organize files"
+        echo "  backed --help          Show help"
+        echo "  backed --version       Show version"
+        echo "  backed --uninstall     Uninstall Backed"
+        exit 0
+        ;;
+    --uninstall)
+        echo "Uninstalling Backed Using:"
+        echo "bash <(curl -fsSL https://raw.githubusercontent.com/buildwithutkarsh-cpu/backed/master/uninstall.sh)"
+        exit 0
+        ;;
+    "")
+        ;;
+    *)
+        echo "Unknown option: $1"
+        echo "Run 'backed --help' for usage."
+        exit 1
+        ;;
+esac
+
+echo "Starting Backed v$VERSION ..."
 echo
 
 mkdir -p uploadable/images/{png,jpg,jpeg,gif,svg,webp}

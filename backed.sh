@@ -19,7 +19,7 @@ case "${1:-}" in
         ;;
     --uninstall)
         echo "Uninstalling Backed Using:"
-        echo "bash <(curl -fsSL https://raw.githubusercontent.com/buildwithutkarsh-cpu/backed/master/uninstall.sh)"
+        echo "curl -fsSL https://raw.githubusercontent.com/buildwithutkarsh-cpu/backed/master/uninstall.sh | bash"
         exit 0
         ;;
     "")
@@ -82,7 +82,7 @@ while IFS= read -r -d '' file; do
         esac
     
     mkdir -p "$dest"
-if cp -n "$file" "$dest/"; then
+if cp --update=none "$file" "$dest/"; then
     echo "Copied $filename -> $dest/"
     copied=$((copied + 1))
 else

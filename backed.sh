@@ -1,10 +1,12 @@
 #!/bin/bash
+#it is backed.sh
 echo "Starting Backed ..."
 echo
 
 mkdir -p uploadable/images/{png,jpg,jpeg,gif,svg,webp}
 mkdir -p uploadable/docs/{md,doc,docx,txt,pdf}
 mkdir -p uploadable/videos/{mp4,mkv,webm,mov}
+mkdir -p uploadable/spreadsheets/{xlsx,xls,csv}
 mkdir -p uploadable/code/{shell,python,web,other}
 mkdir -p uploadable/other
 
@@ -13,45 +15,51 @@ echo
 
 copied=0
 
-for file in $(find . -typef ! -path "./.git" ! -path "./node_modules/*" ! -path "./__pycache__/*" ! -path ".uploadable/*" ! -path "./.venv/*" ! -name "backed.sh");do
+for file in $(find . \
+  -type d \( -name ".git" -o -name "node_modules" \
+  -o -name "__pycache__" -o -name ".venv" \
+  -o -name "uploadable" \) -prune -o \
+  -type f ! -name "backed.sh" -print0);do
 
-    filename = $(basename "$file")
-    ext = $(echo "$(filename##*.)") | tr '[:upper:]' '[:lower:]'
+    filename=$(basename "$file")
+    ext="${filename##*.}"
+    ext=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
 
-    if ["$filename" = "$ext "]; then
-        dest = "uploadable/other"
+    if [["$filename" = "$ext "]]; then
+        dest="uploadable/other"
+    fi
     else
         case "$ext" in 
-            (png|jpg|jpeg|gif|svg|webp)
-                dest = "uploadable/images/$ext"
+            png|jpg|jpeg|gif|svg|webp)
+                dest="uploadable/images/$ext"
                 ;;
-            (md|doc|docx|pdf|txt)
-                dest = "uploadable/docs/$ext"
+            md|doc|docx|pdf|txt)
+                dest="uploadable/docs/$ext"
                 ;;
-            (mp4|mov|webm|mkv)
-                dest = "uploadable/videos/$ext"
+            mp4|mov|webm|mkv)
+                dest="uploadable/videos/$ext"
                 ;;
-            (xlsx|xls|csv)
-                dest = "uploadable/spreasheets/$ext"
+            xlsx|xls|csv)
+                dest="uploadable/spreadsheets/$ext"
                 ;;
-            (sh|bash)
-                dest = "uploadable/code/shell"
+            sh|bash)
+                dest="uploadable/code/shell"
                 ;;
-            (py|ipynb)
-                dest = "uploadable/code/python"
+            py|ipynb)
+                dest="uploadable/code/python"
                 ;;
-            (html|css|js|jsx|ts|tsx|json)
-                dest = "uploadable/code/web"
+            html|css|js|jsx|ts|tsx|json)
+                dest="uploadable/code/web"
                 ;;
-            (*)
-                dest = "uploadable/other"
+            *)
+                dest="uploadable/other"
         esac
     fi
-
+    mkdir -p "$dest"`
     cp "$file" "$dest/"
-    echo "Copied $filname -> $dest/" 
+    echo "Copied $filename -> $dest/" 
     copied = $((copied + 1))
 
 done           
 echo
-echo "Done ! Copied $copied  files into uploadable dir/ "
+echo "Done ! Copied $copied  files into uploadable/ "

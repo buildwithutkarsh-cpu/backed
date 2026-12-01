@@ -2,6 +2,7 @@
 #it is backed.sh
 APP_NAME="backed"
 VERSION="1.0.0"
+DRY_RUN=0
 case "${1:-}" in
     --version|-v)
         echo "$APP_NAME $VERSION"
@@ -21,6 +22,9 @@ case "${1:-}" in
         echo "Uninstalling Backed Using:"
         echo "curl -fsSL https://raw.githubusercontent.com/buildwithutkarsh-cpu/backed/master/uninstall.sh | bash"
         exit 0
+        ;;
+    --dry-run)
+        DRY_RUN=1
         ;;
     "")
         ;;
@@ -82,12 +86,15 @@ while IFS= read -r -d '' file; do
         esac
     
     mkdir -p "$dest"
-if cp --update=none "$file" "$dest/"; then
-    echo "Copied $filename -> $dest/"
-    copied=$((copied + 1))
-else
-    echo "Skipped $filename (already exists or copy failed)"
-fi
+    if [[ $DRY_RUN -eq 1 ]]; then
+        echo "DRY-RUN: Would copy $filename -> $dest/"
+        copied=$((copied + 1))
+    elif cp --update=none "$file" "$dest/"; then
+        echo "Copied $filename -> $dest/"
+        copied=$((copied + 1))
+    else
+        echo "Skipped $filename (already exists or copy failed)"
+    fi
 
 done < <(
     find . \

@@ -1,6 +1,6 @@
 #!usr/bin/env bash
 
-set -euo pipefall
+set -euo pipefail
 
 APP_NAME="backed"
 REPO="buildwithutkarsh-cpu/backed"

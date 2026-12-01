@@ -1,0 +1,43 @@
+
+# Backed - Makefile
+# CLI File Organizer
+
+APP_NAME = backed
+INSTALL_DIR = $(HOME)/.local/bin
+SOURCE = backed.sh
+TARGET = $(INSTALL_DIR)/$(APP_NAME)
+
+.PHONY: help install uninstall test lint clean
+
+help:
+	@echo "Backed - Available Commands"
+	@echo ""
+	@echo "make install    Install Backed CLI"
+	@echo "make uninstall  Uninstall Backed CLI"
+	@echo "make test       Test Backed script syntax"
+	@echo "make lint       Run ShellCheck"
+	@echo "make clean      Remove local uploadable directory"
+
+install:
+	@mkdir -p $(INSTALL_DIR)
+	@install -m 755 $(SOURCE) $(TARGET)
+	@echo "Backed installed successfully!"
+	@echo "Run: backed"
+
+uninstall:
+	@rm -f $(TARGET)
+	@echo "Backed uninstalled."
+
+test:
+	@echo "Checking Bash syntax..."
+	@bash -n $(SOURCE)
+	@bash -n install.sh
+	@bash -n uninstall.sh
+	@echo "All syntax checks passed!"
+
+lint:
+	@shellcheck $(SOURCE) install.sh uninstall.sh
+
+clean:
+	@rm -rf uploadable
+	@echo "Local uploadable directory removed."

@@ -1,4 +1,9 @@
-#!usr/bin/env bash
+
+#!/usr/bin/env bash
+
+# Backed CLI Uninstaller
+# Version: 1.0.0
+
 set -euo pipefail
 
 APP_NAME="backed"
@@ -9,19 +14,27 @@ echo
 echo "Uninstalling Backed..."
 echo
 
-if [[ ! -f "$TARGET" ]]; then
+# Check whether Backed exists
+if [[ ! -e "$TARGET" && ! -L "$TARGET" ]]; then
     echo "Backed is not installed."
+    echo "Checked: $TARGET"
     exit 1
 fi
 
+# Confirmation
 read -r -p "Are you sure you want to uninstall Backed? [y/N]: " confirm
 
 case "$confirm" in
-    [yY][eE][sS]|[yY])
+    [yY]|[yY][eE][sS])
+        echo
+        echo "Removing Backed..."
         rm -f "$TARGET"
-        echo "Backed uninstalled successfully."
+        echo
+        echo "Backed successfully uninstalled!"
         ;;
     *)
+
+        echo
         echo "Uninstallation cancelled."
         exit 0
         ;;

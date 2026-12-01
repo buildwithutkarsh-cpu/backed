@@ -15,20 +15,15 @@ echo
 
 copied=0
 
-for file in $(find . \
-  -type d \( -name ".git" -o -name "node_modules" \
-  -o -name "__pycache__" -o -name ".venv" \
-  -o -name "uploadable" \) -prune -o \
-  -type f ! -name "backed.sh" -print0);do
+while IFS= read -r -d '' file; do
 
     filename=$(basename "$file")
-    ext="${filename##*.}"
-    ext=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
-
-    if [["$filename" = "$ext "]]; then
-        dest="uploadable/other"
-    fi
+    if [[ "$filename" == *.* && "$filename" != .* || "$filename" == *.*.* ]]; then
+        ext="${filename##*.}"
+        ext=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
     else
+        ext=""
+    fi
         case "$ext" in 
             png|jpg|jpeg|gif|svg|webp)
                 dest="uploadable/images/$ext"
@@ -54,12 +49,22 @@ for file in $(find . \
             *)
                 dest="uploadable/other"
         esac
-    fi
-    mkdir -p "$dest"`
+    
+    mkdir -p "$dest"
     cp "$file" "$dest/"
     echo "Copied $filename -> $dest/" 
-    copied = $((copied + 1))
+    copied=$((copied + 1))
 
-done           
+done < <(
+    find . \
+        -type d \( \
+            -name ".git" -o \
+            -name "node_modules" -o \
+            -name "__pycache__" -o \
+            -name ".venv" -o \
+            -name "uploadable" \
+        \) -prune -o \
+        -type f ! -name "backed.sh" -print0
+)        
 echo
 echo "Done ! Copied $copied  files into uploadable/ "

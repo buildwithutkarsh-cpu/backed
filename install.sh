@@ -7,7 +7,7 @@ REPO="buildwithutkarsh-cpu/backed"
 BRANCH="master"
 INSTALL_DIR="$HOME/.local/bin"
 
-SCRIPT_URL="https:raw.githubusercontent.com/$REPO/$BRANCH/backed.sh"
+SCRIPT_URL="https://raw.githubusercontent.com/$REPO/$BRANCH/backed.sh"
 
 echo
 echo "INSTALLINGGG BACKEDDDD ......."

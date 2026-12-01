@@ -51,9 +51,12 @@ while IFS= read -r -d '' file; do
         esac
     
     mkdir -p "$dest"
-    cp "$file" "$dest/"
-    echo "Copied $filename -> $dest/" 
+if cp -n "$file" "$dest/"; then
+    echo "Copied $filename -> $dest/"
     copied=$((copied + 1))
+else
+    echo "Skipped $filename (already exists or copy failed)"
+fi
 
 done < <(
     find . \
